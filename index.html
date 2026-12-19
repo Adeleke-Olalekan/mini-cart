@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mama's Kitchen | Order Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Mama's <span>Kitchen</span></a>
+
+      <button class="cart-button" id="cart-toggle" type="button">
+        🛒 Cart
+        <!-- TODO (JS): update this number every time the cart changes -->
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container layout">
+
+    <!-- ===================== PRODUCTS ===================== -->
+    <section class="products" aria-labelledby="products-title">
+      <div class="products-top">
+        <h1 id="products-title">Today's Menu</h1>
+        <input type="text" id="search" class="search" placeholder="Search meals...">
+      </div>
+
+      <div class="filters" id="filters">
+        <!-- TODO (JS): clicking a filter shows only that category, and moves the "active" class -->
+        <button class="filter-btn active" data-category="All">All</button>
+        <button class="filter-btn" data-category="Rice">Rice</button>
+        <button class="filter-btn" data-category="Grill">Grill</button>
+        <button class="filter-btn" data-category="Swallow">Swallow</button>
+        <button class="filter-btn" data-category="Snacks">Snacks</button>
+      </div>
+
+      <!--
+        TODO (JS): create one card per product from your products array.
+        The two cards below are SAMPLES showing the HTML each card should have.
+        Delete them once your JavaScript builds the cards.
+      -->
+      <div class="product-grid" id="product-grid">
+
+        <!-- SAMPLE: an available product -->
+        <article class="product-card">
+          <div class="product-image">🍛</div>
+          <div class="product-body">
+            <span class="product-category">Rice</span>
+            <h3 class="product-name">Jollof Rice</h3>
+            <p class="product-price">₦2,500</p>
+            <button class="btn btn-primary add-btn" data-id="1">Add to cart</button>
+          </div>
+        </article>
+
+        <!-- SAMPLE: a sold-out product (add the "sold-out" class and disable the button) -->
+        <article class="product-card sold-out">
+          <div class="product-image">🍲</div>
+          <div class="product-body">
+            <span class="product-category">Swallow</span>
+            <h3 class="product-name">Pounded Yam &amp; Egusi</h3>
+            <p class="product-price">₦3,000</p>
+            <button class="btn btn-primary add-btn" data-id="4" disabled>Sold out</button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- TODO (JS): show this message only when the search/filter finds nothing (remove the "hidden" class) -->
+      <p class="empty-message hidden" id="no-results">No meals match your search.</p>
+    </section>
+
+    <!-- ===================== CART ===================== -->
+    <aside class="cart" id="cart" aria-labelledby="cart-title">
+      <div class="cart-header">
+        <h2 id="cart-title">Your Order</h2>
+        <!-- TODO (JS): empty the cart -->
+        <button class="link-btn" id="clear-cart" type="button">Clear all</button>
+      </div>
+
+      <!-- TODO (JS): show this when the cart is empty, hide it when it has items -->
+      <div class="cart-empty hidden" id="cart-empty">
+        <p class="cart-empty-icon">🛒</p>
+        <p>Your cart is empty.</p>
+        <p class="muted">Add a meal to get started.</p>
+      </div>
+
+      <!--
+        TODO (JS): create one cart item per product in the cart.
+        The two items below are SAMPLES. Delete them once your JavaScript builds the list.
+      -->
+      <ul class="cart-items" id="cart-items">
+
+        <!-- SAMPLE cart item -->
+        <li class="cart-item">
+          <div class="cart-item-image">🍛</div>
+          <div class="cart-item-info">
+            <h4>Jollof Rice</h4>
+            <p class="muted">₦2,500 each</p>
+            <div class="qty">
+              <!-- TODO (JS): − lowers the quantity (remove the item at 0); + raises it -->
+              <button class="qty-btn" data-action="decrease" data-id="1" aria-label="Decrease quantity">−</button>
+              <span class="qty-value">2</span>
+              <button class="qty-btn" data-action="increase" data-id="1" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="cart-item-right">
+            <p class="cart-item-total">₦5,000</p>
+            <!-- TODO (JS): remove this item from the cart -->
+            <button class="remove-btn" data-id="1" aria-label="Remove Jollof Rice">✕</button>
+          </div>
+        </li>
+
+        <!-- SAMPLE cart item -->
+        <li class="cart-item">
+          <div class="cart-item-image">🍢</div>
+          <div class="cart-item-info">
+            <h4>Suya</h4>
+            <p class="muted">₦1,500 each</p>
+            <div class="qty">
+              <button class="qty-btn" data-action="decrease" data-id="3" aria-label="Decrease quantity">−</button>
+              <span class="qty-value">1</span>
+              <button class="qty-btn" data-action="increase" data-id="3" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="cart-item-right">
+            <p class="cart-item-total">₦1,500</p>
+            <button class="remove-btn" data-id="3" aria-label="Remove Suya">✕</button>
+          </div>
+        </li>
+
+      </ul>
+
+      <!-- TODO (JS): calculate these from the cart. Delivery is free from ₦10,000. -->
+      <div class="summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotal">₦6,500</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span id="delivery">₦1,000</span>
+        </div>
+        <p class="delivery-note" id="delivery-note">Add ₦3,500 more for free delivery 🚚</p>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="total">₦7,500</span>
+        </div>
+        <!-- TODO (JS): disable this button when the cart is empty -->
+        <button class="btn btn-primary btn-block" id="checkout">Checkout</button>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Mama's Kitchen · Frontend Development Fundamentals class project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
